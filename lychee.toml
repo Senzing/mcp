@@ -1,8 +1,9 @@
 # Sites that answer automated requests with a bot challenge (verified manually):
-# claude.ai (Cloudflare), senzing.com (403 to non-browser clients).
+# claude.ai (Cloudflare), senzing.com and marketplace.microsoft.com (403 to non-browser clients).
 exclude = [
   "^https://claude\\.ai/",
   "^https://(www\\.)?senzing\\.com/",
+  "^https://marketplace\\.microsoft\\.com/",
   # Endpoint and registry API: checked semantically by scripts/check_readme.py / server.json job.
   "^https://mcp\\.senzing\\.com/mcp$",
   # One-click install redirectors answer 302 to an app scheme (vscode:, vsweb+mcp:) a link checker
