@@ -8,7 +8,7 @@
     "url": "https://github.com/Senzing/mcp",
     "source": "github"
   },
-  "version": "1.52.19",
+  "version": "1.52.20",
   "remotes": [
     {
       "type": "streamable-http",
