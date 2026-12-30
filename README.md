@@ -52,31 +52,26 @@ that explanation for any match you question.
 name:** `com.senzing/mcp` · The hosted server is free to use; Senzing software is licensed
 separately.
 
-[![Add to Claude](https://img.shields.io/badge/Claude-Add_Connector-D97757?style=flat-square&logo=claude&logoColor=white)](https://claude.ai/directory/senzing)
-[![Install in ChatGPT and Codex](https://img.shields.io/badge/ChatGPT_and_Codex-Install_Plugin-10A37F?style=flat-square)](https://chatgpt.com/plugins/plugin_asdk_app_6af86f982ca08191b15c32c5c9c485a1)
-[![Get it for Microsoft Copilot](https://img.shields.io/badge/Microsoft_Copilot-Get_Agent-0078D4?style=flat-square)](https://marketplace.microsoft.com/en-us/product/wa200013642)
-[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=senzing&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.senzing.com%2Fmcp%22%7D)
-[![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=senzing&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.senzing.com%2Fmcp%22%7D&quality=insiders)
-[![Install in Visual Studio](https://img.shields.io/badge/Visual_Studio-Install_Server-C16FDE?style=flat-square&logo=visualstudio&logoColor=white)](https://aka.ms/vs/mcp-install?%7B%22name%22%3A%22senzing%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.senzing.com%2Fmcp%22%7D)
-[![Install in Cursor](https://img.shields.io/badge/Cursor-Install_Server-000000?style=flat-square&logo=cursor&logoColor=white)](https://cursor.com/install-mcp?name=senzing&config=eyJ1cmwiOiJodHRwczovL21jcC5zZW56aW5nLmNvbS9tY3AifQ==)
+Every assistant below can answer Senzing questions and write SDK code. Those marked **Matches your
+data** can also install the Senzing SDK on your computer, load your files and show you the results.
+Assistants in a browser work in a sandbox that can't.
 
-The buttons above add the server in one click (Claude through its Connectors Directory, ChatGPT
-and Codex through their plugin directory, Microsoft Copilot through Microsoft Marketplace). For
-other clients:
+| Assistant | What it can do | How to connect |
+| --- | --- | --- |
+| **Claude Code** | **Matches your data**, answers questions and writes SDK code | `claude mcp add --transport http senzing https://mcp.senzing.com/mcp` |
+| **Claude Desktop** (Code tab) | **Matches your data**, answers questions and writes SDK code | [![Add to Claude](https://img.shields.io/badge/Claude-Add_Connector-D97757?style=flat-square&logo=claude&logoColor=white)](https://claude.ai/directory/senzing)<br>Or **Customize → Connectors → + Add → Add custom connector** with the URL `https://mcp.senzing.com/mcp` (Team and Enterprise owners: **Organization settings → Connectors**) |
+| **ChatGPT Desktop** and **Codex** | **Matches your data**, answers questions and writes SDK code | [![Install in ChatGPT and Codex](https://img.shields.io/badge/ChatGPT_and_Codex-Install_Plugin-10A37F?style=flat-square)](https://chatgpt.com/plugins/plugin_asdk_app_6af86f982ca08191b15c32c5c9c485a1)<br>The plugin bundles this server with the `senzing-entity-resolution` skill. For Codex, this also works: `codex mcp add senzing --url https://mcp.senzing.com/mcp` |
+| **GitHub Copilot in VS Code** | **Matches your data**, answers questions and writes SDK code | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=senzing&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.senzing.com%2Fmcp%22%7D) [![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=senzing&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.senzing.com%2Fmcp%22%7D&quality=insiders)<br>Or `.vscode/mcp.json`, see below |
+| **Cursor** | **Matches your data**, answers questions and writes SDK code | [![Install in Cursor](https://img.shields.io/badge/Cursor-Install_Server-000000?style=flat-square&logo=cursor&logoColor=white)](https://cursor.com/install-mcp?name=senzing&config=eyJ1cmwiOiJodHRwczovL21jcC5zZW56aW5nLmNvbS9tY3AifQ==)<br>Or `.cursor/mcp.json` or `~/.cursor/mcp.json`, see below |
+| **Gemini CLI** | **Matches your data**, answers questions and writes SDK code | `gemini mcp add --transport http senzing https://mcp.senzing.com/mcp` |
+| **Kiro** | **Matches your data**, answers questions and writes SDK code | `.kiro/settings/mcp.json` or `~/.kiro/settings/mcp.json`, see below |
+| **Claude** in a browser, **Cowork** | Answers questions and writes SDK code. The sandbox blocks the Senzing SDK download by default | Same connector as Claude Desktop |
+| **ChatGPT** in a browser | Answers questions and writes SDK code. The sandbox can't download the Senzing SDK | Same plugin as ChatGPT Desktop |
+| **Microsoft 365 Copilot** | Answers questions and writes SDK code | [![Get it for Microsoft Copilot](https://img.shields.io/badge/Microsoft_Copilot-Get_Agent-0078D4?style=flat-square)](https://marketplace.microsoft.com/en-us/product/wa200013642)<br>The agent bundles this server with the `senzing-entity-resolution` skill |
+| **Visual Studio** | Answers questions and writes SDK code | [![Install in Visual Studio](https://img.shields.io/badge/Visual_Studio-Install_Server-C16FDE?style=flat-square&logo=visualstudio&logoColor=white)](https://aka.ms/vs/mcp-install?%7B%22name%22%3A%22senzing%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.senzing.com%2Fmcp%22%7D) |
+| **Any other MCP client** | Answers questions and writes SDK code. Also matches your data if it can install software on your computer | Add a remote (Streamable HTTP) server with the URL `https://mcp.senzing.com/mcp`. For stdio-only clients, use `mcp-remote`, see below |
 
-| Client | How to connect |
-| --- | --- |
-| **Claude** (claude.ai, Desktop, Cowork) | Install from the [Connectors Directory](https://claude.ai/directory/senzing), or **Customize → Connectors → + Add → Add custom connector** with the URL `https://mcp.senzing.com/mcp` (Team and Enterprise owners: **Organization settings → Connectors**) |
-| **Claude Code** | `claude mcp add --transport http senzing https://mcp.senzing.com/mcp` |
-| **ChatGPT** | Install the [Senzing plugin](https://chatgpt.com/plugins/plugin_asdk_app_6af86f982ca08191b15c32c5c9c485a1) from the ChatGPT and Codex plugin directory; it bundles this server with the `senzing-entity-resolution` skill |
-| **OpenAI Codex** | Install the same [Senzing plugin](https://chatgpt.com/plugins/plugin_asdk_app_6af86f982ca08191b15c32c5c9c485a1), or `codex mcp add senzing --url https://mcp.senzing.com/mcp` |
-| **Microsoft Copilot** (Microsoft 365 Copilot) | Get the [Senzing agent](https://marketplace.microsoft.com/en-us/product/wa200013642) from Microsoft Marketplace; it bundles this server with the `senzing-entity-resolution` skill |
-| **Gemini CLI** | `gemini mcp add --transport http senzing https://mcp.senzing.com/mcp` |
-| **VS Code** (manual) | `.vscode/mcp.json` — see below |
-| **Cursor** (manual) | `.cursor/mcp.json` or `~/.cursor/mcp.json` — see below |
-| **Kiro** | `.kiro/settings/mcp.json` or `~/.kiro/settings/mcp.json` — see below |
-| **stdio-only clients** | Run it through `mcp-remote` — see below |
-| **Any other MCP client** | Add a remote (Streamable HTTP) server with the URL `https://mcp.senzing.com/mcp` |
+If your network restricts access, allow `mcp.senzing.com`.
 
 <details>
 <summary><b>VS Code</b> — <code>.vscode/mcp.json</code></summary>
@@ -134,11 +129,6 @@ url = "https://mcp.senzing.com/mcp"
 ```
 
 </details>
-
-**Tip:** for the best experience, use an agentic coding client (Claude Code, Codex, Gemini CLI,
-Cursor); if your environment restricts network access, allowlist `mcp.senzing.com`. Mapping your own
-data and running Senzing need an assistant that can run code; questions, documentation search and
-SDK code work in any client.
 
 ## What you can ask
 
