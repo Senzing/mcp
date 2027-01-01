@@ -15,9 +15,7 @@ on:
     - cron: "41 6 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: mcp-version-sync
@@ -41,6 +39,9 @@ jobs:
   sync:
     name: Sync server.json version to the MCP server
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
