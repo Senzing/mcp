@@ -6,24 +6,42 @@ name: MCP version sync
 # right after an MCP release for an immediate sync. Version-only drift is
 # auto-bumped — a tool-surface change still needs a README update (the opened
 # PR says so).
+#
+# The server's home page carries the same install steps as the README; the
+# site-in-step job fails when either one gains or loses a step.
 
 on:
   schedule:
     - cron: "41 6 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: mcp-version-sync
   cancel-in-progress: true
 
 jobs:
+  site-in-step:
+    name: README and mcp.senzing.com give the same install steps
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/check_readme.py --site
+
   sync:
     name: Sync server.json version to the MCP server
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
